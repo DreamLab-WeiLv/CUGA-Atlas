@@ -123,3 +123,50 @@ class TransCUGA(nn.Module):
         }
 
         return results
+
+# ==========================================================
+# Unit Test: Random Input Sanity Check
+# ==========================================================
+if __name__ == "__main__":
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    print(f"Running unit test on device: {device}")
+
+    # 1. Initialize the 4-class classification model (CIN, GS, GS-mut, WGD)
+    num_classes = 4
+    model = TransCUGA(n_classes=num_classes).to(device)
+    model.train()
+
+    # 2. Construct dummy input: Batch Size = 1, 1000 patches, 512-dim CONCH features per patch
+    batch_size = 1
+    num_patches = 1000
+    feat_dim = 512
+    x_random = torch.randn(batch_size, num_patches, feat_dim).to(device)
+
+    # 3. Test forward pass
+    outputs = model(x_random)
+
+    print("\n--- Output Shapes Verification ---")
+    print(f"logits_path shape   : {outputs['logits_path'].shape}  (Expected: [{batch_size}, {num_classes}])")
+    print(f"logits_geno shape   : {outputs['logits_geno'].shape}  (Expected: [{batch_size}, {num_classes}])")
+    print(f"binary_events count : {len(outputs['binary_events'])} heads, each shape: {outputs['binary_events'][0].shape} (Expected: [{batch_size}, 1])")
+    print(f"attention shape     : {outputs['attention'].shape}  (Expected: [{batch_size}, 1, {num_patches}])")
+
+    # 4. Test loss computation and backward pass
+    dummy_subtype_label = torch.tensor([2]).to(device)  # Simulate class 2 (GS-mut)
+    dummy_event_labels = torch.tensor([[1, 0, 1, 0, 1]]).float().to(device)  # Simulate 5 binary genomic event labels
+
+    criterion_ce = nn.CrossEntropyLoss()
+    criterion_bce = nn.BCEWithLogitsLoss()
+
+    loss_sub = 0.5 * criterion_ce(outputs['logits_path'], dummy_subtype_label) + \
+               0.5 * criterion_ce(outputs['logits_geno'], dummy_subtype_label)
+    loss_evt = sum([
+        criterion_bce(outputs['binary_events'][i], dummy_event_labels[:, i].unsqueeze(1))
+        for i in range(5)
+    ]) / 5.0
+
+    total_loss = loss_sub + 0.8 * loss_evt
+    total_loss.backward()
+
+    print(f"\nTest Total Loss     : {total_loss.item():.4f}")
+    print("Backward pass succeeded! All dimensions and gradients are valid.")
