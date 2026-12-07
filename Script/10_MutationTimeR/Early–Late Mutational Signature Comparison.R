@@ -1,7 +1,7 @@
 # Adapted from Torrens et al. (Nat Genet 2025)
 # Modified for this cohort
 
-assign <- read.table('/Users/liconghui/Desktop/pan_cancer_EC/BigCohort/genome/WGS/Signature/SigAssignment/Assignment_Solution_Activities.txt',sep='\t',header = T)
+assign <- read.table('./Assignment_Solution_Activities.txt',sep='\t',header = T)
 
 SBS_earlylate <- assign %>% separate(Samples,c("donor_id","time"),sep='_(?=[^_]+$)',remove = T) %>%
   mutate(across(3:last_col(), ~ .x / rowSums(across(3:last_col()))
