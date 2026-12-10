@@ -9,10 +9,10 @@ import os
 import pandas as pd
 
 def run_matrix_96():
-    data = pd.read_csv("/share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/Signature/input_vcf/all669/output/SBS/CUGA_all669.SBS96.all",sep="\t")
+    data = pd.read_csv("/example/workspace/projects/analysis/Signature/input_vcf/cohort_all/output/SBS/Study_cohort_all.SBS96.all",sep="\t")
     sig.sigProfilerExtractor(
         "matrix",
-        "CUGA669_SBS96_output",
+        "Study_SBS96_output",
         data,
 	reference_genome="GRCh38",
         minimum_signatures=1,
@@ -26,10 +26,10 @@ def run_matrix_96():
 
 
 def run_matrix_78():
-    data = pd.read_csv("/share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/Signature/input_vcf/all669/output/DBS/CUGA_all669.DBS78.all",sep="\t")
+    data = pd.read_csv("/example/workspace/projects/analysis/Signature/input_vcf/cohort_all/output/DBS/Study_cohort_all.DBS78.all",sep="\t")
     sig.sigProfilerExtractor(
         "matrix",
-        "CUGA669_DBS78_output",
+        "Study_DBS78_output",
         data,
         reference_genome="GRCh38",
         minimum_signatures=1,
@@ -43,10 +43,10 @@ def run_matrix_78():
 
 
 def run_matrix_83():
-    data = pd.read_csv("/share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/Signature/input_vcf/all669/output/ID/CUGA_all669.ID83.all",sep="\t")
+    data = pd.read_csv("/example/workspace/projects/analysis/Signature/input_vcf/cohort_all/output/ID/Study_cohort_all.ID83.all",sep="\t")
     sig.sigProfilerExtractor(
         "matrix",
-        "CUGA669_ID83_output",
+        "Study_ID83_output",
         data,
         exome=True,
         reference_genome="GRCh38",
