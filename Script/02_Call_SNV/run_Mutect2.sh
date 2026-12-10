@@ -3,25 +3,25 @@ cat file|while read -r a1 a2
 do
 echo "#!/bin/bash
 
-currentdir=/share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/09.gatk
-gatk=/share/apps/softwares/gatk-4.2.5.0/gatk
-ref=/share/home/luoylLab/zengyuchen/genome/GRCh38.p13/GRCh38.p13.genome.fa
-data_dir=/share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/01.ProcessBAM/alignData/GC_demo
-data_dir2=/share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/01.ProcessBAM/alignData/GC_demo
+currentdir=/example/workspace/projects/analysis/09.gatk
+gatk=/example/software/gatk-4.2.5.0/gatk
+ref=/example/workspace/genome/GRCh38.p13/GRCh38.p13.genome.fa
+data_dir=/example/workspace/projects/analysis/01.ProcessBAM/alignData/ExampleDataset
+data_dir2=/example/workspace/projects/analysis/01.ProcessBAM/alignData/ExampleDataset
 dbsnp=/share/database/genomics-public-data/snp/hg38/dbsnp_146.hg38.vcf.gz
-dbsnp1000G=/share/home/luoylLab/zengyuchen/genome/gatk/hg38/1000G_phase1.snps.high_confidence.hg38.vcf.gz
-dbindel1000G=/share/home/luoylLab/zengyuchen/genome/gatk/hg38/Mills_and_1000G_gold_standard.indels.hg38.vcf.gz
-Germline_Resource=/share/home/luoylLab/zengyuchen/genome/gatk/broad_ref_hg38/somatic-hg38_af-only-gnomad.hg38.vcf.gz
+dbsnp1000G=/example/workspace/genome/gatk/hg38/1000G_phase1.snps.high_confidence.hg38.vcf.gz
+dbindel1000G=/example/workspace/genome/gatk/hg38/Mills_and_1000G_gold_standard.indels.hg38.vcf.gz
+Germline_Resource=/example/workspace/genome/gatk/broad_ref_hg38/somatic-hg38_af-only-gnomad.hg38.vcf.gz
 PoN_db=/share/database/gatk-best-practices/somatic-hg38/1000g_pon.hg38.vcf.gz
-bqsrDir=/share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/09.gatk/bqsr/GC_demo
+bqsrDir=/example/workspace/projects/analysis/09.gatk/bqsr/ExampleDataset
 
 normal=${a2}
 tumor=${a1}
-outDir=/share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/09.gatk/Mutect2/GC_demo/\${tumor}
+outDir=/example/workspace/projects/analysis/09.gatk/Mutect2/ExampleDataset/\${tumor}
 mkdir -p \${bqsrDir}
 
 echo '========02. Call mutect2 somatic=============='
-cd /share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/09.gatk
+cd /example/workspace/projects/analysis/09.gatk
 mkdir -p \${outDir}
 
 \${gatk} --java-options \"-Xmx30G -XX:ParallelGCThreads=20 -Djava.io.tmpdir=\${currentdir}/tmp\" Mutect2 \\
@@ -49,8 +49,8 @@ mkdir -p \${outDir}
  -O \${outDir}/\${tumor}.filter.m2.SplitMulti.vcf
 
 ### 04. Sprate SNP and INDEL
-snpdir=\${currentdir}/FinalVCF/SNP/GC_demo
-indeldir=\${currentdir}/FinalVCF/INDEL/GC_demo
+snpdir=\${currentdir}/FinalVCF/SNP/ExampleDataset
+indeldir=\${currentdir}/FinalVCF/INDEL/ExampleDataset
 mkdir -p \${snpdir}
 mkdir -p \${indeldir}
 
