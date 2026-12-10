@@ -1,16 +1,16 @@
 #!/bin/bash
 
-cd /share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/strelka2
+cd /example/workspace/projects/analysis/strelka2
 
-sample_prefix=39
-tumor=39T
-normal=39B
-currentdir=/share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/strelka2
-data_dir=/share/home/luoylLab/zengyuchen/PROJECT/CCGA_UBC/WGS_panbam
-normal_bam=/share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/ProcessBAM/alignData/1-88WGS/39B.cs.rmdup.sort.bam
-ref=/share/home/luoylLab/zengyuchen/genome/hg38full/hg38full.fa
-STRELKA_INSTALL_PATH=/share/home/luoylLab/zengyuchen/biosoft/strelka-2.9.10.centos6_x86_64
-MANTA_ANALYSIS_PATH=/share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/strelka2
+sample_prefix=DEMO_A
+tumor=DEMO_A_TUMOR
+normal=DEMO_A_NORMAL
+currentdir=/example/workspace/projects/analysis/strelka2
+data_dir=/example/workspace/projects/SourceStudy/WGS_panbam
+normal_bam=/example/workspace/projects/analysis/ProcessBAM/alignData/Batch_A_WGS/DEMO_A_NORMAL.cs.rmdup.sort.bam
+ref=/example/workspace/genome/hg38full/hg38full.fa
+STRELKA_INSTALL_PATH=/example/workspace/biosoft/strelka-2.9.10.centos6_x86_64
+MANTA_ANALYSIS_PATH=/example/workspace/projects/analysis/strelka2
 
 #configuration
 ${STRELKA_INSTALL_PATH}/bin/configureStrelkaSomaticWorkflow.py \
