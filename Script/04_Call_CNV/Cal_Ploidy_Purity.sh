@@ -1,10 +1,10 @@
 #!/bin/bash
 ## Get Purity and Ploidy
-output=~/PROJECT/chromothripsis/25.Facets/results/dipLogR_duodian-WES31.txt
+output=/example/workspace/projects/analysis/25.Facets/results/dipLogR_Group_F-WES_subset.txt
 echo -e "SampleName\tdipLogR" > $output
-cat /share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/25.Facets/results/duodian-WES/id2|while read -r i a
+cat /example/workspace/projects/analysis/25.Facets/results/Group_F-WES/id2|while read -r i a
 do
-workdir=/share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/25.Facets/results/duodian-WES
+workdir=/example/workspace/projects/analysis/25.Facets/results/Group_F-WES
 vcf=${workdir}/${i}/${i}.vcf.gz
 dip=$(less -S $vcf | grep "^##dipLogR" | cut -d "=" -f 2)
 
@@ -12,11 +12,11 @@ dip=$(less -S $vcf | grep "^##dipLogR" | cut -d "=" -f 2)
 echo -e "${i}\t${dip}">> $output
 done 
 
-output=~/PROJECT/chromothripsis/25.Facets/results/Ploidy_duodian-WGS-final_0830.txt
+output=/example/workspace/projects/analysis/25.Facets/results/Ploidy_Group_F-WGS-final_batch_a.txt
 echo -e "SampleName\tPurity\tPloidy" > $output
-cat /share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/25.Facets/results/duodian-WES/id2|while read -r i a
+cat /example/workspace/projects/analysis/25.Facets/results/Group_F-WES/id2|while read -r i a
 do
-workdir=/share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/25.Facets/results/duodian-WES
+workdir=/example/workspace/projects/analysis/25.Facets/results/Group_F-WES
 vcf=${workdir}/${i}/${i}.vcf.gz
 
 purity=$(less -S $vcf | grep "^##purity" | cut -d "=" -f 2)
