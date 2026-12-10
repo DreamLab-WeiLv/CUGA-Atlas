@@ -4,7 +4,7 @@ use strict;
 my ($in,$bed)=@ARGV;
 
 my %hash;
-if($in=~/\.gz$/){open IN,"gunzip -cd <$in|" or die $!;}else{open IN,"<$in" or die $!;}
+if($in=/example/workspace/\.gz$/){open IN,"gunzip -cd <$in|" or die $!;}else{open IN,"<$in" or die $!;}
 while (<IN>){
 	chomp;
 	next if $.==1;
