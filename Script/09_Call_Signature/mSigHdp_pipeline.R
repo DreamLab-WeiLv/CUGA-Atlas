@@ -3,8 +3,8 @@ library(mSigHdp)
 library(cosmicsig)
 
 ## DBS signature #####
-input_catalog = ICAMS::ReadCatalog(file = '/share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/Signature/input_vcf/all669_0513/output/DBS/CUGA_all669.DBS78.all')
-output_home <- '/share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/Signature/mSigHdp/new/DBS'
+input_catalog = ICAMS::ReadCatalog(file = '/example/workspace/projects/analysis/Signature/input_vcf/cohort_all_batch_d/output/DBS/Study_cohort_all.DBS78.all')
+output_home <- '/example/workspace/projects/analysis/Signature/mSigHdp/new/DBS'
 mSigHdp::RunHdpxParallel(input.catalog      = input_catalog,
                          ground.truth.sig   = cosmicsig::COSMIC_v3.2$signature$GRCh38$ID,
                          out.dir            = output_home,
@@ -25,8 +25,8 @@ mSigHdp::RunHdpxParallel(input.catalog      = input_catalog,
                          confident.prop     = 0.6)
 
 ## ID signature #####
-input_catalog = ICAMS::ReadCatalog(file = '/share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/Signature/input_vcf/all669_0513/output/ID/CUGA_all669.ID83.all')
-output_home <- '/share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/Signature/mSigHdp/new/ID'
+input_catalog = ICAMS::ReadCatalog(file = '/example/workspace/projects/analysis/Signature/input_vcf/cohort_all_batch_d/output/ID/Study_cohort_all.ID83.all')
+output_home <- '/example/workspace/projects/analysis/Signature/mSigHdp/new/ID'
 mSigHdp::RunHdpxParallel(input.catalog      = input_catalog,
                          ground.truth.sig   = cosmicsig::COSMIC_v3.2$signature$GRCh38$ID,
                          out.dir            = output_home,
@@ -47,8 +47,8 @@ mSigHdp::RunHdpxParallel(input.catalog      = input_catalog,
                          confident.prop     = 0.6)
 
 ## SBS signature #####
-input_catalog = ICAMS::ReadCatalog(file = '/share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/Signature/input_vcf/all669_0513/output/SBS/CUGA_all669.SBS96.all')
-output_home <- '/share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/Signature/mSigHdp/new/SBS'
+input_catalog = ICAMS::ReadCatalog(file = '/example/workspace/projects/analysis/Signature/input_vcf/cohort_all_batch_d/output/SBS/Study_cohort_all.SBS96.all')
+output_home <- '/example/workspace/projects/analysis/Signature/mSigHdp/new/SBS'
 #extract_components_from_clusters <- hdpx:::extract_components_from_clusters
 mSigHdp::RunHdpxParallel(input.catalog      = input_catalog,
                          ground.truth.sig   = cosmicsig::COSMIC_v3.2$signature$GRCh38$ID,
