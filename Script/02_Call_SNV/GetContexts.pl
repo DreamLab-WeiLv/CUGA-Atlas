@@ -21,7 +21,7 @@ my %substitutions =(
 	'A-C' => 'T>G');
 
 my (%ref,$chr,%region);
-if($ref=~/\.gz$/){open IN,"gunzip -cd <$ref|" or die $!;}else{open IN,"<$ref" or die $!;}
+if($ref=/example/workspace/\.gz$/){open IN,"gunzip -cd <$ref|" or die $!;}else{open IN,"<$ref" or die $!;}
 while (<IN>){
 	chomp;
 	if(/^>/){$chr =(split /\>|\s+/,$_)[1];}
@@ -35,7 +35,7 @@ while (<IN>){
 	chomp;
 	$n++;
 	my @t = split /\t/;
-	die "Incorrect format of input bed!\n" unless ($t[0] =~/^chr/i and $t[1]=~/\d+/ and $t[2]=~/\d+/);
+	die "Incorrect format of input bed!\n" unless ($t[0] =/example/workspace/^chr/i and $t[1]=/example/workspace/\d+/ and $t[2]=/example/workspace/\d+/);
 	next unless (exists $ref{$t[0]});
 	push @{$region{$n}},[$t[0],$t[1],$t[2],$t[3],$t[4]];
 }
@@ -51,14 +51,14 @@ foreach my $key (sort {$b <=> $a} keys %region){
 		my $sbs=$region{$key}[$i][3];
 		my $substitutions=$substitutions{$sbs};
 		my $contexts=$char;
-		if ($sbs!~/^C|T/){
+		if ($sbs!/example/workspace/^C|T/){
 			$contexts=reverse $contexts;
 			$contexts=~tr/ACGTacgt/TGCAtgca/;
 		}
 		my $motif="-";
-		$motif="tCw" if $contexts=~/TCA|TCT/;
+		$motif="tCw" if $contexts=/example/workspace/TCA|TCT/;
 		my $type="-";
-		$type="APOBEC" if ($motif eq "tCw" and $substitutions=~/C>G|C>T/);
+		$type="APOBEC" if ($motif eq "tCw" and $substitutions=/example/workspace/C>G|C>T/);
 		print OT "$region{$key}[$i][4]\t$region{$key}[$i][0]:$region{$key}[$i][1]-$region{$key}[$i][2]:$char\t$substitutions\t$contexts\t$motif\t$type\n";
 	}
 }
