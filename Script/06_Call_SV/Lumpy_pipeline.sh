@@ -1,12 +1,12 @@
 #!/bin/bash
 
-tumor=63T
-normal=63N
-data_dir=/share/home/luoylLab/zengyuchen/PROJECT/CCGA_UBC/WGS_panbam
+tumor=DEMO_C_TUMOR
+normal=DEMO_C_NORMAL
+data_dir=/example/workspace/projects/SourceStudy/WGS_panbam
 
 source activate Python2
 
-cd /share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/lumpy/prepare
+cd /example/workspace/projects/analysis/lumpy/prepare
 currentdir=`pwd`
 
 echo '============1. Align the tumor data==============='
@@ -18,7 +18,7 @@ samtools sort -@ 12 -o ${currentdir}/${tumor}.discordants.bam ${currentdir}/${tu
 echo '============3. Extract the tumor split-read alignments================='
 
 samtools view -h ${data_dir}/addLB/${tumor}.cs.rmdup.sort.bam \
-    | /share/home/luoylLab/zengyuchen/biosoft/lumpy_scripts/extractSplitReads_BwaMem -i stdin \
+    | /example/workspace/biosoft/lumpy_scripts/extractSplitReads_BwaMem -i stdin \
     | samtools view -Sb - \
     > ${currentdir}/${tumor}.splitters.unsorted.bam
 samtools sort -@ 12 -o ${currentdir}/${tumor}.splitters.bam ${currentdir}/${tumor}.splitters.unsorted.bam
@@ -31,7 +31,7 @@ samtools sort -@ 12 -o ${currentdir}/${normal}.discordants.bam ${currentdir}/${n
 
 echo '==============6. Extract the normal split-read alignments========================'
 samtools view -h ${data_dir}/${normal}.cs.rmdup.sort.bam \
-    | /share/home/luoylLab/zengyuchen/biosoft/lumpy_scripts/extractSplitReads_BwaMem -i stdin \
+    | /example/workspace/biosoft/lumpy_scripts/extractSplitReads_BwaMem -i stdin \
     | samtools view -Sb - \
     >${currentdir}/${normal}.splitters.unsorted.bam
 samtools sort -@ 12 -o ${currentdir}/${normal}.splitters.bam ${currentdir}/${normal}.splitters.unsorted.bam
@@ -42,25 +42,25 @@ lumpyexpress \
     -B ${data_dir}/addLB/${tumor}.cs.rmdup.sort.bam,${data_dir}/${normal}.cs.rmdup.sort.bam \
     -S ${currentdir}/${tumor}.splitters.bam,${currentdir}/${normal}.splitters.bam \
     -D ${currentdir}/${tumor}.discordants.bam,${currentdir}/${normal}.discordants.bam \
-    -o /share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/lumpy/out_vcf/1-88/lumpy_${tumor}.vcf
+    -o /example/workspace/projects/analysis/lumpy/out_vcf/Batch_A/lumpy_${tumor}.vcf
 
 echo '==============8. Run svtyper ========================'
 svtyper \
--B /share/home/luoylLab/zengyuchen/PROJECT/CCGA_UBC/WGS_panbam/addLB/${tumor}.cs.rmdup.sort.bam,/share/home/luoylLab/zengyuchen/PROJECT/CCGA_UBC/WGS_panbam/${normal}.cs.rmdup.sort.bam \
--l /share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/lumpy/json/${tumor}.bam.json \
--i /share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/lumpy/out_vcf/1-88/lumpy_${tumor}.vcf > /share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/lumpy/out_vcf/1-88/lumpy_${tumor}.sv.vcf
+-B /example/workspace/projects/SourceStudy/WGS_panbam/addLB/${tumor}.cs.rmdup.sort.bam,/example/workspace/projects/SourceStudy/WGS_panbam/${normal}.cs.rmdup.sort.bam \
+-l /example/workspace/projects/analysis/lumpy/json/${tumor}.bam.json \
+-i /example/workspace/projects/analysis/lumpy/out_vcf/Batch_A/lumpy_${tumor}.vcf > /example/workspace/projects/analysis/lumpy/out_vcf/Batch_A/lumpy_${tumor}.sv.vcf
 
 
 if [ $? -eq 0 ]; then
-      touch /share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/lumpy/status/ok.svtyper.${tumor}.status
+      touch /example/workspace/projects/analysis/lumpy/status/ok.svtyper.${tumor}.status
     else
       echo "svtyper failed" ${tumor}
     fi
 
-rm -rf /share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/lumpy/prepare/${normal}.discordants.unsorted.bam
-rm -rf /share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/lumpy/prepare/${tumor}.discordants.unsorted.bam
-rm -rf /share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/lumpy/prepare/${normal}.splitters.unsorted.bam
-rm -rf /share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/lumpy/prepare/${tumor}.splitters.unsorted.bam
+rm -rf /example/workspace/projects/analysis/lumpy/prepare/${normal}.discordants.unsorted.bam
+rm -rf /example/workspace/projects/analysis/lumpy/prepare/${tumor}.discordants.unsorted.bam
+rm -rf /example/workspace/projects/analysis/lumpy/prepare/${normal}.splitters.unsorted.bam
+rm -rf /example/workspace/projects/analysis/lumpy/prepare/${tumor}.splitters.unsorted.bam
 
 
 
