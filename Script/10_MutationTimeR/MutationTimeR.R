@@ -7,18 +7,16 @@ purityPloidy <- read.table(args[3], header=TRUE, sep="\t")
 sample <- args[4]
 print(sample)
 purityPloidyss = purityPloidy[purityPloidy$sample==sample, ]
+stopifnot(nrow(purityPloidyss)==1L)
 purity <- purityPloidyss$purity
+stopifnot(is.numeric(purity), is.finite(purity), purity > 0, purity <= 1)
 bb$clonal_frequency <- purity
-
-gender='female'
-if (purityPloidyss$gender == "Male"){
-  gender='male'
-}
-isWgd=FALSE
-if (purityPloidyss$isWgd > 0.5){
-  isWgd=TRUE
-}
-
+sex <- tolower(trimws(purityPloidyss$gender))
+stopifnot(sex %in% c("male","female","m","f"))
+gender <- if (sex %in% c("male","m")) "male" else "female"
+fraction <- purityPloidyss$isWgd
+stopifnot(is.numeric(fraction) || is.logical(fraction), is.finite(fraction), fraction >= 0, fraction <= 1)
+isWgd <- fraction > 0.5
 print(c(sample, gender, purity, isWgd))
 
 mt <- mutationTime(vcf, bb, n.boot=1000, gender=gender, isWgd=isWgd)
