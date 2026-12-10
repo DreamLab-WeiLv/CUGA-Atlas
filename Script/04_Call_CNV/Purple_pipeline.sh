@@ -1,6 +1,6 @@
 #!/bin/bash
 
-cat ~/PROJECT/chromothripsis/04.Manta/shell/linshi|while read -r a1
+cat /example/workspace/projects/analysis/04.Manta/shell/subset|while read -r a1
 do
 echo "#!/bin/bash
 
@@ -10,28 +10,28 @@ module load gcc/gcc-10.4
 module load gdal-2.4.4
 
 
-workdir=/share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/29.purple
-tmp=/share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/29.purple/tmp
+workdir=/example/workspace/projects/analysis/29.purple
+tmp=/example/workspace/projects/analysis/29.purple/tmp
 normal=${a2}
 tumor=${a1}
-reference_bam=~/PROJECT/chromothripsis/01.ProcessBAM/alignData/UBC/\${normal}.cs.rmdup.sort.bam
-tumor_bam=~/PROJECT/chromothripsis/01.ProcessBAM/alignData/UBC/\${tumor}.cs.rmdup.sort.bam
-outdir1=\${workdir}/amber/duodian-WGS/\${tumor}
+reference_bam=/example/workspace/projects/analysis/01.ProcessBAM/alignData/Group_C/\${normal}.cs.rmdup.sort.bam
+tumor_bam=/example/workspace/projects/analysis/01.ProcessBAM/alignData/Group_C/\${tumor}.cs.rmdup.sort.bam
+outdir1=\${workdir}/amber/Group_F-WGS/\${tumor}
 mkdir -p \${outdir1}
 
 # 01. Run amber #
-java -Xmx32G -Djava.io.tmpdir=\${tmp} -cp ~/biosoft/purple/tools/amber.jar com.hartwig.hmftools.amber.AmberApplication \\
+java -Xmx32G -Djava.io.tmpdir=\${tmp} -cp /example/workspace/biosoft/purple/tools/amber.jar com.hartwig.hmftools.amber.AmberApplication \\
    -reference \${normal} -reference_bam \${reference_bam} \\
    -tumor \${tumor} -tumor_bam \${tumor_bam} \\
    -output_dir \${outdir1} \\
    -threads 10 \\
-   -loci ~/../zengyuchen/biosoft/purple/resource/copy_number/GermlineHetPon.38.vcf.gz \\
+   -loci /example/workspace/biosoft/purple/resource/copy_number/GermlineHetPon.38.vcf.gz \\
    -ref_genome_version V38
 
 # 02. Run cobalt #
-cobalt=/share/home/luoylLab/zengyuchen/biosoft/purple/tools/cobalt.jar
-outdir2=\${workdir}/cobalt/duodian-WGS/\${tumor}
-GC_profile=/share/home/luoylLab/zengyuchen/biosoft/purple/resource/copy_number/GC_profile.1000bp.38.cnp
+cobalt=/example/workspace/biosoft/purple/tools/cobalt.jar
+outdir2=\${workdir}/cobalt/Group_F-WGS/\${tumor}
+GC_profile=/example/workspace/biosoft/purple/resource/copy_number/GC_profile.1000bp.38.cnp
 mkdir -p \${outdir2}
 
 java -Djava.io.tmpdir=\${tmp} -jar -Xmx8G \${cobalt} \\
@@ -47,11 +47,11 @@ if [ \$? -eq 0 ]; then
     fi
 
 # 03. Run purple #
-purple=/share/home/luoylLab/zengyuchen/biosoft/purple/tools/purple.jar
-ensemble_data=/share/home/luoylLab/zengyuchen/biosoft/purple/resource/common/ensembl_data
-somatic_vcf=~/PROJECT/chromothripsis/28.SNVmerge/MergeSnpIndel/duodian-WGS/PASS/sorted/\${tumor}.sorted.pass.fin.snp.indel.vcf
-ref=~/../zengyuchen/genome/hg38full/hg38full.fa
-outdir3=\${workdir}/purple/duodian-WGS/\${tumor}
+purple=/example/workspace/biosoft/purple/tools/purple.jar
+ensemble_data=/example/workspace/biosoft/purple/resource/common/ensembl_data
+somatic_vcf=/example/workspace/projects/analysis/28.SNVmerge/MergeSnpIndel/Group_F-WGS/PASS/sorted/\${tumor}.sorted.pass.fin.snp.indel.vcf
+ref=/example/workspace/genome/hg38full/hg38full.fa
+outdir3=\${workdir}/purple/Group_F-WGS/\${tumor}
 mkdir -p \${outdir3}
 
 java -Djava.io.tmpdir=\${tmp} -jar \${purple} \\
