@@ -13,8 +13,8 @@ while (<IN>){
 }
 close IN;
 
-if($ot=~/\.gz$/){open OT,"|gzip >$ot" or die $!;}else{open OT,">$ot" or die $!;}
-if($in=~/\.gz$/){open IN,"gunzip -cd <$in|" or die $!;}else{open IN,"<$in" or die $!;}
+if($ot=/example/workspace/\.gz$/){open OT,"|gzip >$ot" or die $!;}else{open OT,">$ot" or die $!;}
+if($in=/example/workspace/\.gz$/){open IN,"gunzip -cd <$in|" or die $!;}else{open IN,"<$in" or die $!;}
 while (<IN>){
 	chomp;
 	if ($.==1){
