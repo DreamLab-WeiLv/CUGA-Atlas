@@ -3,12 +3,12 @@
 module load anaconda/4.12.0
 conda activate driverpower
 
-driver_dir=/share/home/luoylLab/zengyuchen/biosoft/DriverPower-1.0.2
-input=/share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/41.DriverPower/input/669samples_all_mutation_dupfromcase.tsv
-outdir=/share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/41.DriverPower/result
-pre=669samples_all_mutation_dupfromcase
+driver_dir=/example/workspace/biosoft/DriverPower-1.0.2
+input=/example/workspace/projects/analysis/41.DriverPower/input/cohort_all_mutation_dupfromcase.tsv
+outdir=/example/workspace/projects/analysis/41.DriverPower/result
+pre=cohort_all_mutation_dupfromcase
 
-cd /share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/41.DriverPower
+cd /example/workspace/projects/analysis/41.DriverPower
 
 # Train response
 python ${driver_dir}/script/prepare.py ${input} ${driver_dir}/data/train_elements.tsv.gz ${driver_dir}/data/callable.bed.gz train_${pre}.tsv
