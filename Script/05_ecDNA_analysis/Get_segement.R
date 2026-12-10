@@ -1,4 +1,4 @@
-setwd('/share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/08.runAA/Pick_Up_results/AC_all_CUGA/all_CUGA/all_CUGA_classification_bed_files')
+setwd('/example/workspace/projects/analysis/08.runAA/Pick_Up_results/AC_all_Study/all_Study/all_Study_classification_bed_files')
 fin <- data.frame()
 file_list <- as.data.frame(list.files(getwd()))
 for (file in file_list[,1]) {
@@ -22,10 +22,12 @@ fin <- fin %>%
   group_by(SampleName,Feature) %>%
   mutate(sum_length = sum(Length))
 fin <- as.data.frame(fin)
-t <- read.table('/share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/08.runAA/Pick_Up_results/AC_all_CUGA/all_CUGA/all_CUGA_feature_basic_properties.tsv',sep='\t',header=T)
+t <- read.table('/example/workspace/projects/analysis/08.runAA/Pick_Up_results/AC_all_Study/all_Study/all_Study_feature_basic_properties.tsv',sep='\t',header=T)
 fin$tmp <- paste(fin$SampleName,fin$Feature,fin$sum_length,sep = "_")
 t$tmp <- paste(t$feature_ID,t$captured_region_size_bp,sep = "_")
 match_rows <- match(fin$tmp, t$tmp)  
-matched <- ifelse(match_rows > 0, t[match_rows, ]$max_feature_CN, NA)  
-write.table(fin,'~/PROJECT/chromothripsis/08.runAA/Pick_Up_results/AC_all_CUGA/all_CUGA/all_CUGA_segcn.txt',sep='\t',quote=F,row.names = F)
+if (anyDuplicated(t$tmp)) stop("Duplicate feature keys: ", sum(duplicated(t$tmp)))
+message("Unmatched segments: ", sum(is.na(match_rows)), "/", nrow(fin))
+fin$max_feature_CN <- t$max_feature_CN[match_rows]
+write.table(fin,'/example/workspace/projects/analysis/08.runAA/Pick_Up_results/AC_all_Study/all_Study/all_Study_segcn.txt',sep='\t',quote=F,row.names = F)
 
