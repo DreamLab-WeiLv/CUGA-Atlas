@@ -18,7 +18,7 @@ my %Annotation =(
 	'splicing' => 'Splice_Site');
 
 
-if($ot=~/\.gz$/){open OT,"|gzip >$ot" or die $!;}else{open OT,">$ot" or die $!;}
+if($ot=/example/workspace/\.gz$/){open OT,"|gzip >$ot" or die $!;}else{open OT,">$ot" or die $!;}
 #print OT "Hugo_Symbol\tEntrez_Gene_Id\tCenter\tNCBI_Build\tChromosome\tStart_Position\tEnd_Position\tStrand\tVariant_Classification\tVariant_Type\tReference_Allele\tTumor_Seq_Allele1\tTumor_Seq_Allele2\tTumor_Sample_Barcode\n";
 print OT "Hugo_Symbol\tEntrez_Gene_Id\tCenter\tNCBI_Build\tChromosome\tStart_Position\tEnd_Position\tStrand\tVariant_Classification\tVariant_Type\tReference_Allele\tTumor_Seq_Allele2\tTumor_Sample_Barcode\tTumorVAF\tTumor_Ref_reads\tTumor_Var_reads\tNormal_Ref_reads\tNormal_Var_reads\n";
 open INL,"$samplelist" or die $!;
@@ -28,7 +28,7 @@ while (<INL>){
 	$sample=~s/\s+//g;
 	my %column;
 	my $f="$indir/$sample/$sample.$suffix";
-	if($f=~/\.gz$/){open IN,"gunzip -cd <$f|" or die $!;}else{open IN,"<$f" or die $!;}
+	if($f=/example/workspace/\.gz$/){open IN,"gunzip -cd <$f|" or die $!;}else{open IN,"<$f" or die $!;}
 	while (<IN>){
 		chomp;
 		my @t=split /\t/;
@@ -40,8 +40,8 @@ while (<INL>){
 #			print OT "$_\n";
 			next;
 		}
-		next if $t[$column{'Func_refGene'}]=~/intergenic|upstream|downstream|ncRNA_|intronic|UTR3|UTR5/;
-		next unless $t[$column{'Otherinfo10'}]=~/PASS/;
+		next if $t[$column{'Func_refGene'}]=/example/workspace/intergenic|upstream|downstream|ncRNA_|intronic|UTR3|UTR5/;
+		next unless $t[$column{'Otherinfo10'}]=/example/workspace/PASS/;
 #		print OT "$_\n";			
 		my $Chromosome =$t[$column{'Chr'}];
 		my $Start_Position =$t[$column{'Start'}];
@@ -62,7 +62,7 @@ while (<INL>){
 		my $ExonicFunc_refGene = $t[$column{'ExonicFunc_refGene'}];
 
 		my $Variant_Classification;
-		if ($ExonicFunc_refGene=~/\./){
+		if ($ExonicFunc_refGene=/example/workspace/\./){
 			if (exists $Annotation{$Func_refGene}){
 				$Variant_Classification=$Annotation{$Func_refGene};
 			}
