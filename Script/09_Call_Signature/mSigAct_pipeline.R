@@ -1,56 +1,70 @@
-## ID83 signature
 library(ICAMS)
-library(mSigAct)
+library(mSigHdp)
 library(cosmicsig)
-input_file <- "/share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/Signature/input_vcf/all669/output/ID/CUGA_all669.ID83.all"
-input_catalog <- ICAMS::ReadCatalog(file = input_file)
-test_catalog <- input_catalog[, 442:457, drop = FALSE]
-sigs <- ICAMS::ReadCatalog(file="/share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/Signature/SigProfilerExtractor/CUGA669_ID83_output_ID500/ID83/Suggested_Solution/COSMIC_ID83_Decomposed_Solution/Signatures/COSMIC_ID83_Signatures.txt")
-result <- PresenceAttributeSigActivity(
-        spectra=test_catalog,
-        sigs=sigs,
-        output.dir='ID',
-        m.opts = DefaultManyOpts(spectra = test_catalog),
-        num.parallel.samples = 2,
-        mc.cores.per.sample = 10,
-        seed = 123,
-        drop.low.mut.samples = FALSE,
-        save.files = TRUE
-)
-proposed_assignment <- t(result[["proposed.assignment"]])
-write.csv(proposed_assignment,'ID/ID_proposed_assignment.csv',row.names=T)
 
-## DBS78 signature
-input_file <- "/share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/Signature/input_vcf/all669/output/DBS/CUGA_all669.DBS78.all"
-input_catalog <- ICAMS::ReadCatalog(file = input_file)
-sigs <- ICAMS::ReadCatalog(file="/share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/Signature/SigProfilerExtractor/CUGA669_DBS78_output_500/DBS78/Suggested_Solution/COSMIC_DBS78_Decomposed_Solution/Signatures/COSMIC_DBS78_Signatures.txt")
+## DBS signature #####
+input_catalog = ICAMS::ReadCatalog(file = '/example/workspace/projects/analysis/Signature/input_vcf/cohort_all_batch_d/output/DBS/Study_cohort_all.DBS78.all')
+output_home <- '/example/workspace/projects/analysis/Signature/mSigHdp/new/DBS'
+mSigHdp::RunHdpxParallel(input.catalog      = input_catalog,
+                         ground.truth.sig   = cosmicsig::COSMIC_v3.2$signature$GRCh38$ID,
+                         out.dir            = output_home,
+                         CPU.cores          = 2,
+                         num.child.process  = 2,
+                         seedNumber         = 123,
+                         K.guess            = 20,
+                         burnin.checkpoint  = TRUE,
+                         burnin             = 100,
+                         burnin.multiplier  = 2,
+                         post.n             = 5,
+                         post.space         = 5,
+                         multi.types        = FALSE,
+                         overwrite          = TRUE,
+                         gamma.alpha        = 1,
+                         gamma.beta         = 20,
+                         cos.merge          = 0.90,
+                         confident.prop     = 0.6)
 
-result <- PresenceAttributeSigActivity(
-        spectra=input_catalog,
-        sigs=sigs,
-        output.dir='DBS',
-        num.parallel.samples = 2,
-        mc.cores.per.sample = 10,
-        seed = 123,
-        save.files = TRUE
-)
-proposed_assignment <- t(result$proposed.assignment)
-write.csv(proposed_assignment,'DBS/DBS_proposed_assignment.csv',row.names=T)
+## ID signature #####
+input_catalog = ICAMS::ReadCatalog(file = '/example/workspace/projects/analysis/Signature/input_vcf/cohort_all_batch_d/output/ID/Study_cohort_all.ID83.all')
+output_home <- '/example/workspace/projects/analysis/Signature/mSigHdp/new/ID'
+mSigHdp::RunHdpxParallel(input.catalog      = input_catalog,
+                         ground.truth.sig   = cosmicsig::COSMIC_v3.2$signature$GRCh38$ID,
+                         out.dir            = output_home,
+                         CPU.cores          = 2,
+                         num.child.process  = 2,
+                         seedNumber         = 123,
+                         K.guess            = 20,
+                         burnin.checkpoint  = TRUE,
+                         burnin             = 100,
+                         burnin.multiplier  = 2,
+                         post.n             = 5,
+                         post.space         = 5,
+                         multi.types        = FALSE,
+                         overwrite          = TRUE,
+                         gamma.alpha        = 1,
+                         gamma.beta         = 20,
+                         cos.merge          = 0.90,
+                         confident.prop     = 0.6)
 
-## SBS96 signature
-input_file <- "/share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/Signature/input_vcf/all669/output/SBS/CUGA_all669.SBS96.all"
-input_catalog <- ICAMS::ReadCatalog(file = input_file)
-
-sigs <- ICAMS::ReadCatalog(file="/share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/Signature/SigProfilerExtractor/CUGA669_SBS96_output_500/SBS96/Suggested_Solution/COSMIC_SBS96_Decomposed_Solution/Signatures/COSMIC_SBS96_Signatures.txt")
-
-result <- PresenceAttributeSigActivity(
-        spectra=input_catalog,
-        sigs=sigs,
-        output.dir='SBS',
-        num.parallel.samples = 2,
-        mc.cores.per.sample = 10,
-        seed = 123,
-        save.files = TRUE
-)
-proposed_assignment <- t(result$proposed.assignment)
-write.csv(proposed_assignment,'SBS/all_proposed_assignment.csv',row.names=T)
+## SBS signature #####
+input_catalog = ICAMS::ReadCatalog(file = '/example/workspace/projects/analysis/Signature/input_vcf/cohort_all_batch_d/output/SBS/Study_cohort_all.SBS96.all')
+output_home <- '/example/workspace/projects/analysis/Signature/mSigHdp/new/SBS'
+#extract_components_from_clusters <- hdpx:::extract_components_from_clusters
+mSigHdp::RunHdpxParallel(input.catalog      = input_catalog,
+                         ground.truth.sig   = cosmicsig::COSMIC_v3.2$signature$GRCh38$ID,
+                         out.dir            = output_home,
+                         CPU.cores          = 2,
+                         num.child.process  = 2,
+                         seedNumber         = 123,
+                         K.guess            = 20,
+                         burnin.checkpoint  = TRUE,
+                         burnin             = 100,
+                         burnin.multiplier  = 2,
+                         post.n             = 5,
+                         post.space         = 5,
+                         multi.types        = FALSE,
+                         overwrite          = TRUE,
+                         gamma.alpha        = 1,
+                         gamma.beta         = 20,
+                         cos.merge          = 0.90,
+                         confident.prop     = 0.6)
