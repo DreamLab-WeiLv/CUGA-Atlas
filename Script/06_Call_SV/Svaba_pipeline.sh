@@ -1,18 +1,18 @@
 #!/bin/bash
 
-sample_prefix=1U
-ref=/share/home/luoylLab/zengyuchen/genome/hg38full/hg38full.fa
-data_dir=/share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/ProcessBAM/alignData/Urine_WGS
-tumor=1U
-normal=1N
+sample_prefix=DEMO_B_TUMOR
+ref=/example/workspace/genome/hg38full/hg38full.fa
+data_dir=/example/workspace/projects/analysis/ProcessBAM/alignData/Urine_WGS
+tumor=DEMO_B_TUMOR
+normal=DEMO_B_NORMAL
 source activate SVcaller
-mkdir -p /share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/SvABA/${sample_prefix}
-cd /share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/SvABA/${sample_prefix}
+mkdir -p /example/workspace/projects/analysis/SvABA/${sample_prefix}
+cd /example/workspace/projects/analysis/SvABA/${sample_prefix}
 
-svaba run -t ${data_dir}/${tumor}.cs.rmdup.sort.bam -n /share/home/luoylLab/zengyuchen/PROJECT/CCGA_UBC/WGS_panbam/${normal}.cs.rmdup.sort.bam -a ${sample_prefix} -p 20 -D /share/home/luoylLab/zengyuchen/genome/dbsnp_indel.vcf -a somatic_run -G ${ref}
+svaba run -t ${data_dir}/${tumor}.cs.rmdup.sort.bam -n /example/workspace/projects/SourceStudy/WGS_panbam/${normal}.cs.rmdup.sort.bam -a ${sample_prefix} -p 20 -D /example/workspace/genome/dbsnp_indel.vcf -a somatic_run -G ${ref}
 
 if [ $? -eq 0 ]; then
-  touch /share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/SvABA/status/ok.svaba.${sample_prefix}.status
+  touch /example/workspace/projects/analysis/SvABA/status/ok.svaba.${sample_prefix}.status
 else
   echo "svaba failed" ${sample_prefix}
 fi
