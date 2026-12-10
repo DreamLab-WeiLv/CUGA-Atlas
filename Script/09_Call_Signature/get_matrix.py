@@ -1,3 +1,3 @@
 from SigProfilerMatrixGenerator.scripts import SigProfilerMatrixGeneratorFunc as matGen
-matrices = matGen.SigProfilerMatrixGeneratorFunc("CUGA_all669", "GRCh38", "/share/home/luoylLab/zengyuchen/PROJECT/chromothripsis/Signature/input_vcf/all669_0513",plot=True, exome=False, bed_file=None, chrom_based=False, tsb_stat=False, seqInfo=False, cushion=100)
+matrices = matGen.SigProfilerMatrixGeneratorFunc("Study_cohort_all", "GRCh38", "/example/workspace/projects/analysis/Signature/input_vcf/cohort_all_batch_d",plot=True, exome=False, bed_file=None, chrom_based=False, tsb_stat=False, seqInfo=False, cushion=100)
 
